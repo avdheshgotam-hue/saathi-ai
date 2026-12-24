@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>SAATHI AI</title>
+<meta name="claude:search" content="SAATHI AI is a Hindi and English AI companion chat prototype. You can chat with an illustrated Indian woman companion, save memories and revisit past chats. It has a dark purple and blue mobile design.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="avatar" id="avatar">
+      <svg viewBox="0 0 200 200" role="img" aria-label="साथी का चित्र">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d3df5"/><stop offset="1" stop-color="#1e6bff"/></linearGradient>
+          <radialGradient id="skin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#f0bd94"/><stop offset="1" stop-color="#c98a62"/></radialGradient>
+          <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2230"/><stop offset=".5" stop-color="#150c14"/><stop offset="1" stop-color="#2b1826"/></linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#bg)"/>
+        <path d="M100 22C52 22 42 70 44 108c1 30-12 50-8 68 20 16 108 16 128 0 4-18-9-38-8-68 2-38-8-86-56-86z" fill="url(#hair)"/>
+        <path d="M84 128h32v34H84z" fill="#c4845d"/>
+        <path d="M32 200c4-30 26-40 52-46 6 16 26 16 32 0 26 6 48 16 52 46z" fill="#7b3fe4"/>
+        <path d="M84 154c6 16 26 16 32 0" fill="none" stroke="#f4c96b" stroke-width="3"/>
+        <path d="M100 46c-30 0-42 22-41 48 1 30 22 52 41 52s40-22 41-52c1-26-11-48-41-48z" fill="url(#skin)"/>
+        <path d="M100 40c-28 1-45 22-43 58 12-6 34-24 43-48 9 22 28 42 43 48 2-36-15-57-43-58z" fill="url(#hair)"/>
+        <g fill="none" stroke="#2a1712" stroke-width="2.6" stroke-linecap="round"><path d="M69 85q11-6 22-1M109 84q11-5 22 1"/></g>
+        <g class="eyes">
+          <path d="M70 96q10-9 21 0-10 7-21 0zM109 96q11-9 21 0-11 7-21 0z" fill="#fff"/>
+          <circle cx="81" cy="95.5" r="4.3" fill="#3b2015"/><circle cx="119" cy="95.5" r="4.3" fill="#3b2015"/>
+          <circle cx="82.5" cy="94" r="1.3" fill="#fff"/><circle cx="120.5" cy="94" r="1.3" fill="#fff"/>
+          <path d="M69 96q11-11 23-1M108 95q12-10 23 1" fill="none" stroke="#160a08" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <path d="M100 98q-2 12-5 17 5 4 10 0" fill="none" stroke="#a96c4a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M86 125q8-6 14-2 6-4 14 2-6 11-14 11t-14-11z" fill="#b8455f"/>
+        <path d="M86 125q14 5 28 0" fill="none" stroke="#7e2a40" stroke-width="1.3"/>
+        <ellipse cx="73" cy="113" rx="8" ry="4" fill="#e07a6a" opacity=".3"/><ellipse cx="127" cy="113" rx="8" ry="4" fill="#e07a6a" opacity=".3"/>
+        <circle cx="100" cy="74" r="3.2" fill="#b3123f"/><circle cx="92" cy="114" r="1.4" fill="#ffe29a"/>
+        <g fill="#f4c96b"><circle cx="58" cy="108" r="3"/><path d="M50 122q8-14 16 0z"/><circle cx="58" cy="126" r="2"/><circle cx="142" cy="108" r="3"/><path d="M134 122q8-14 16 0z"/><circle cx="142" cy="126" r="2"/></g>
+      </svg>
+      <img id="photo" alt="साथी की फोटो" hidden>
+    </div>
+    <div class="title">
+      <h1>SAATHI AI</h1>
+      <p><span class="dot"></span><span id="status">आपकी AI साथी · Demo</span></p>
+    </div>
+    <button class="chip" id="voiceBtn" aria-pressed="false">🔇 आवाज़</button>
+  </header>
+
+  <main>
+    <section id="view-chat" class="view">
+      <div id="messages" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <p id="micNote" class="note" hidden></p>
+      <form id="form">
+        <button type="button" id="micBtn" class="round" aria-label="माइक">🎤</button>
+        <input id="input" autocomplete="off" placeholder="कुछ लिखिए… / Type here…">
+        <button class="round send" aria-label="भेजें">➤</button>
+      </form>
+    </section>
+
+    <section id="view-history" class="view" hidden>
+      <button class="primary" id="newChat">＋ नई Chat</button>
+      <ul id="historyList" class="list"></ul>
+    </section>
+
+    <section id="view-memory" class="view" hidden>
+      <p class="hint">साथी ये बातें याद रखती है। ये सिर्फ़ इसी phone के browser में रहती हैं।</p>
+      <form id="memForm" class="row">
+        <input id="memInput" placeholder="जैसे: मेरा birthday 5 मई है" autocomplete="off">
+        <button class="primary">Save</button>
+      </form>
+      <ul id="memList" class="list"></ul>
+      <h2>Settings</h2>
+      <label class="primary file">🖼️ अपनी companion photo लगाएँ<input type="file" id="photoInput" accept="image/*" hidden></label>
+      <button class="ghost" id="resetPhoto">Default चित्र वापस लाएँ</button>
+      <button class="ghost danger" id="clearAll">सारा data मिटाएँ</button>
+    </section>
+  </main>
+
+  <nav>
+    <button data-view="chat" class="on">💬<span>Chat</span></button>
+    <button data-view="history">🕘<span>History</span></button>
+    <button data-view="memory">🧠<span>Memory</span></button>
+  </nav>
+</div>
+<script src="js/storage.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

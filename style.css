@@ -1,0 +1,52 @@
+:root{--bg:#0b0a1a;--panel:#16142e;--line:#2e2a57;--text:#eeeaff;--muted:#a49fc9;--purple:#8b5cf6;--blue:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:radial-gradient(circle at 15% 0,#2b1766 0,transparent 45%),radial-gradient(circle at 100% 40%,#0d2a6b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif}
+button,input{font:inherit;color:inherit}
+button,.file{cursor:pointer}
+:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.app{height:100%;height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.avatar{width:72px;height:72px;flex:none;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 0 22px #7c3aed88}
+.avatar svg,.avatar img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+.avatar.talking{animation:glow 1s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 34px 6px #3b82f6aa}}
+.eyes{transform-origin:100px 96px;animation:blink 5s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.title{flex:1;min-width:0}
+h1{font-size:20px;letter-spacing:2px;background:linear-gradient(90deg,#c4b5fd,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:5px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 10px;font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--blue)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px}
+#view-history,#view-memory{overflow-y:auto}
+#view-history>*,#view-memory>*{flex:none}
+#messages{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg small{display:block;font-size:10px;opacity:.65;text-align:right}
+.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#2563eb);border-bottom-right-radius:4px}
+.quick{display:flex;gap:6px;overflow-x:auto;flex:none}
+.quick button{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px 12px;font-size:13px}
+.note,.hint{font-size:13px;color:var(--muted)}
+#form,.row{display:flex;gap:8px}
+input:not([type=file]){flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:11px 16px}
+.round{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel)}
+.send,.primary{background:linear-gradient(135deg,var(--purple),var(--blue));border:0}
+.round.rec{background:#dc2626;animation:glow 1s infinite alternate}
+.primary,.ghost{border-radius:24px;padding:11px 18px;text-align:center}
+.ghost{background:none;border:1px solid var(--line)}
+.danger{color:#fca5a5}
+h2{font-size:16px;margin-top:8px}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.list .open{flex:1;min-width:0;text-align:left;background:none;border:0;overflow-wrap:anywhere}
+.list .del{background:none;border:0;padding:6px}
+nav{display:flex;border-top:1px solid var(--line);background:#100e24}
+nav button{flex:1;background:none;border:0;padding:8px;color:var(--muted);display:flex;flex-direction:column;align-items:center;font-size:18px}
+nav span{font-size:12px}
+nav .on{color:#fff;box-shadow:inset 0 2px var(--purple)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
